@@ -41,11 +41,8 @@ class ShoppingPage(Basepage):
                 rating_value = extract_rating_from_aria_label(rating_text)
 
                 if idx % 2 == 0:  # Only even indexes to avoid duplicates
-                    print(f"[DEBUG] EVEN Index {idx}: Rating = {rating_value}")
                     self.driver.execute_script("arguments[0].style.border='2px solid green'", el) # Highlight all found products in Green 🟩
                     rating_values.append(rating_value)
-                else:
-                    print(f"[DEBUG] ODD Index {idx}: Skipping")
 
             except Exception as e:
                 print(f"[DEBUG] Failed to extract rating from element #{idx + 1}: {e}")
